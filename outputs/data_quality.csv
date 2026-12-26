@@ -1,0 +1,8 @@
+issue,before,after,affected,fix
+UTC timestamps (raw),340249,340249,102224,Parse Z as UTC; add 5:30 to IST. App timestamps are already IST.
+City aliases (raw),340249,340249,102359,"Trim, case-normalize, map aliases to four canonical cities."
+Duplicate order IDs,340249,336547,3702,1133 exact raw duplicates; 2569 semantic duplicates after normalization; retain one row per ID.
+Test rows,336547,335647,900,Remove is_test=True before analysis.
+Cancelled rows,335647,326986,8661,Exclude cancelled rows.
+Separate refund rows,326986,316981,10005,Remove -R suffix and aggregate negative GMV as positive refund on original delivery; never count as orders.
+Empty night store-nights,896,896,0,Charge every enabled store-night; allocate empty-night cost to city-date or city-week night orders.
