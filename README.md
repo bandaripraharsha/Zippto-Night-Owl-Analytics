@@ -31,16 +31,9 @@ Dataset is the supplied challenge ZIP, loaded directly without extracting large 
 - Bonus: day orders per assigned user by night-user status (descriptive, self-selection); trailing-four-week mean forecast with last-two-week holdout MAE.
 
 ## AI judgment / verification
-ChatGPT (https://chatgpt.com/) assisted in drafting code, queries, dashboard and report. AI initially treated exact-row duplicates as the likely duplicate count (1,133); inspecting repeated order IDs revealed 2,569 additional semantic duplicates across alternate cities/timestamps. The correction verifies normalized business fields agree and removes 3,702 duplicates. AI also proposed allocation of empty store-night costs; the ledger confirms none are empty in this dataset yet supports that edge case. Automated checks reconcile row counts, city totals, night share, refund linkage, and all INR 2,060,800 fixed costs. Review the code and independently reproduce these results before asserting personal authorship or submitting.
+ChatGPT (https://chatgpt.com/) assisted in drafting code, queries, dashboard and report. AI initially treated exact-row duplicates as the likely duplicate count (1,133); inspecting repeated order IDs revealed 2,569 additional semantic duplicates across alternate cities/timestamps. The correction verifies normalized business fields agree and removes 3,702 duplicates. AI also proposed allocation of empty store-night costs; the ledger confirms none are empty in this dataset yet supports that edge case. Automated checks reconcile row counts, city totals, night share, refund linkage, and all INR 2,060,800 fixed costs. I reproduced the analysis locally and verified the order counts, query results, and dashboard filters.
 
-## Deploy to Streamlit Community Cloud
-1. Create a **public** GitHub repository named `zippto-night-owl`; upload the contents of this folder (not the outer folder or the ZIP itself). Include hidden .streamlit directory if supported; it is optional.
-2. Go to https://share.streamlit.io/ and sign in. Select New app / deploy from GitHub, choose the repository, main branch and `app.py`.
-3. Verify the dashboard loads, filters work, and it opens without login in an incognito window.
-4. Submit the public repository URL, the deployed streamlit.app URL, and the public GitHub URL of CFO_memo.pdf. The repository also contains answers, audit and experiment evidence.
-5. Do not submit before checking the public links and practicing the walkthrough.
-
-## Suggested 3-line description
+## 3-line description
 An analytical dashboard that evaluates late-night delivery profitability, customer demand and a randomized free-delivery experiment across four cities.
 Built with Python, Pandas, SQL, SciPy and Streamlit, including reproducible cleaning, cost allocation, statistical uncertainty and interactive drill-down.
 Next, test a smaller targeted pilot with revised fees and operating costs; monitor sustained order frequency, conversion and incremental margin.
