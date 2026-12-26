@@ -7,9 +7,10 @@ Do not expand blanket free delivery. Keep a tightly controlled pilot in Bengalur
 ```bash
 python -m pip install -r requirements.txt
 python analysis.py
-streamlit run app.py
+python -m streamlit run app.py
 ```
-Dataset is the supplied challenge ZIP, loaded directly without extracting large CSVs. The analysis produces `outputs/answers.md` (all 12 verified SQL queries + results), `queries.sql`, a data-quality audit, hourly/city economics, experiment statistics, weekly lift, and the full store-night ledger. `CFO_memo.pdf` is the one-page decision document. SQL runs against SQLite tables built by analysis.py; run that script first rather than trying to execute queries.sql against the original CSV.
+The analysis reads `dataset.zip` directly, validates and cleans the data, and generates all 12 SQL answers, profitability metrics, experiment results and data quality checks.
+SQL queries run against cleaned SQLite tables. The five-page `Zippto_Night_Owl_Report.pdf` includes the complete business analysis, forecasting results and one-page CFO memo.
 
 ## Definitions and methodology
 - All 16 weeks: 3 Aug–22 Nov 2026. Post-launch: 28 Sep–22 Nov inclusive, midnight in IST; night is [00:00,04:00). Refund rows after the window are linked to their original order, rather than used to determine order date.
@@ -28,12 +29,24 @@ Dataset is the supplied challenge ZIP, loaded directly without extracting large 
 - Conversion: 21.53% vs 21.18%; difference 0.35 percentage points (95% CI -0.43 to 1.14 pp; p=.377). No clear conversion effect. AOV difference INR 0.99 (95% CI -4.21 to 6.19; p=.708).
 - Free delivery reduces variable margin/assigned user by INR 12.48 (95% CI -14.16 to -10.80). Fully allocated margin/assigned user lower by INR 19.17 (95% CI -20.50 to -17.84).
 - Weekly frequency lift 36.57% in week 1, -0.03% in week 8. Randomization balance checks: sample ratio p=.341, city p=.492, pre-order frequency p=.826. No detected imbalance is not proof of perfect randomization.
-- Bonus: day orders per assigned user by night-user status (descriptive, self-selection); trailing-four-week mean forecast with last-two-week holdout MAE.
+- Demand forecasting: compared a trailing 28-day mean, weekday seasonal mean and trend with weekday regression. The weekday seasonal mean was selected through validation, achieving a holdout MAE of 23.4 orders/day and forecasting approximately 3,668 night orders per week.
+ 
+ ## Dashboard features
+- Overview: business KPIs and weekly performance.
+- Locations: city, store and hourly analysis.
+- Profitability: contribution analysis and interactive break-even simulator.
+- Delivery Fees: fee comparison and randomized A/B experiment.
+- Forecast: three forecasting models with validation and a 28-day outlook.
+- Business Questions: all 12 answers with SQL queries.
+- Data Integrity: cleaning audit and reconciliation.
+
+## Project links
+- [Live dashboard](https://zippto-night-owl-decision-lab.streamlit.app/)
+- [Business analysis report](./Zippto_Night_Owl_Report.pdf)
+- [SQL queries](./queries.sql) 
 
 ## AI judgment / verification
 ChatGPT (https://chatgpt.com/) assisted in drafting code, queries, dashboard and report. AI initially treated exact-row duplicates as the likely duplicate count (1,133); inspecting repeated order IDs revealed 2,569 additional semantic duplicates across alternate cities/timestamps. The correction verifies normalized business fields agree and removes 3,702 duplicates. AI also proposed allocation of empty store-night costs; the ledger confirms none are empty in this dataset yet supports that edge case. Automated checks reconcile row counts, city totals, night share, refund linkage, and all INR 2,060,800 fixed costs. I reproduced the analysis locally and verified the order counts, query results, and dashboard filters.
 
-## 3-line description
-An analytical dashboard that evaluates late-night delivery profitability, customer demand and a randomized free-delivery experiment across four cities.
-Built with Python, Pandas, SQL, SciPy and Streamlit, including reproducible cleaning, cost allocation, statistical uncertainty and interactive drill-down.
-Next, test a smaller targeted pilot with revised fees and operating costs; monitor sustained order frequency, conversion and incremental margin.
+## Project summary
+Zippto Night Owl evaluates late-night delivery profitability, customer behaviour and the impact of free delivery across four cities. It combines reproducible SQL analysis, randomized experiment evaluation, interactive break-even simulation and validated demand forecasting to support operational decisions.
